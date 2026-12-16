@@ -1,0 +1,42 @@
+name: zhixu
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: zhixu-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-zhixu}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-zhixu_dev_2026}
+      POSTGRES_DB: ${POSTGRES_DB:-zhixu}
+      TZ: Asia/Shanghai
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-zhixu} -d ${POSTGRES_DB:-zhixu}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    container_name: zhixu-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrantdata:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  pgdata:
+    name: zhixu_pgdata
+  qdrantdata:
+    name: zhixu_qdrantdata

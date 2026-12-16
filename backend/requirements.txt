@@ -1,0 +1,35 @@
+# Pinned versions: reproducible installs and fast resolution.
+# NOTE: keep this file ASCII-only. pip decodes it with the system locale
+# (cp936/GBK on Chinese Windows) and non-ASCII comments break the install.
+
+# ---- Web framework ----
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+python-multipart==0.0.18
+pydantic==2.10.4
+pydantic-settings==2.7.0
+
+# ---- Database ----
+sqlalchemy[asyncio]==2.0.36
+asyncpg==0.30.0
+
+# ---- Auth ----
+PyJWT==2.10.1
+bcrypt==4.2.1
+
+# ---- Agent / LLM ----
+# 0.3.x line works with langchain-core 0.3.x / langchain-openai 0.3.x.
+# Do not widen to 1.x: that line requires langchain-core 1.x and changes APIs.
+langgraph==0.3.34
+langchain-core==0.3.86
+langchain-openai==0.3.35
+langchain-text-splitters==0.3.11
+
+# ---- Vector store / document parsing ----
+qdrant-client==1.12.1
+pypdf==5.1.0
+python-docx==1.1.2
+
+# ---- Misc ----
+httpx==0.28.1
+orjson==3.13.0
