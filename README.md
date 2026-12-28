@@ -2,7 +2,8 @@
 
 > 一个会**先规划、再执行**的学习助理：拆解任务 → 检索你的资料 → 制定计划 / 出题 / 汇总进度 → 记住你走过的每一步。
 
-课程设计项目，技术栈：**LangGraph + FastAPI + Vue 3 + PostgreSQL + Qdrant**。
+**项目性质**：个人独立完成的课程设计（Agent 编排、后端、前端均由我实现）。  
+**技术栈**：**LangGraph + FastAPI + Vue 3 + PostgreSQL + Qdrant**。
 
 📄 文档：[设计文档](docs/设计文档.md) · [视频讲解大纲](docs/视频讲解大纲.md) · [验收清单](docs/验收清单.md)
 
@@ -295,3 +296,11 @@ A：`docker compose down -v` 会同时清空 Postgres 与 Qdrant 的数据卷。
 ## 八、许可
 
 本项目为课程设计作品，仅供学习与演示使用。
+
+---
+
+## 相关项目
+
+- [AI 数字教师 · Helper 核心服务](https://github.com/huaran-321/ai-digital-teacher-helper) — 3 人团队，本人负责 Helper 核心服务（FastAPI + GPT-SoVITS + SenseVoice）
+- [车险出单智能体 · 会话与智能体编排](https://github.com/huaran-321/car-insurance-agent) — 3 人团队，本人负责会话与智能体编排（七阶段状态机 + 11 个工具）
+- [社区智治 · 安卓端与本地智能体网关](https://github.com/huaran-321/community-ai-android) — 3 人团队，本人负责 Android 端与本地智能体网关
